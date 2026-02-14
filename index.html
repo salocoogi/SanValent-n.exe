@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SanValentín.exe</title>
+
+<style>
+body{ margin:0; text-align:center; }
+
+/* BOTONES */
+button{
+  padding:12px 25px;
+  margin-top:30px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 4px 8px rgba(0,0,0,0.4);
+  background:#222;
+  color:white;
+}
+
+/* TERMINAL */
+#terminal{
+  background:black;
+  color:#00ff00;
+  font-family:monospace;
+  height:100vh;
+  padding-top:120px;
+}
+
+/* DARK SOULS */
+#adventure{
+  background:black;
+  color:white;
+  font-family:"Times New Roman", serif;
+  height:100vh;
+  padding-top:150px;
+  background-image:url("hoguera.png");
+  background-size:cover;
+  background-position:center;
+}
+
+/* STAR WARS */
+#starwars{
+  background:black;
+  color:white;
+  height:100vh;
+  overflow:hidden;
+  position:relative;
+}
+
+.crawl{
+  position:absolute;
+  bottom:-100%;
+  width:100%;
+  font-size:22px;
+  animation:scrollUp 15s linear forwards;
+}
+
+@keyframes scrollUp{
+  from{ bottom:-100%; }
+  to{ bottom:100%; }
+}
+
+/* BATALLA */
+.starwars-container{
+  position:relative;
+  height:400px;
+  margin-top:60px;
+  background:url("batalla_lasers.jpg");
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+}
+
+/* CABEZAS */
+.head{
+  position:absolute;
+  width:130px;
+  animation:float 3s ease-in-out infinite;
+  transform:translate(-50%, -50%);
+}
+
+/* Ajustadas al punto del choque */
+#head1{
+  left:37%;
+  top:55%;
+}
+
+#head2{
+  left:58%;
+  top:55%;
+  animation-delay:1.5s;
+}
+
+@keyframes float{
+  0%{ transform:translate(-50%, -50%) translateY(0px); }
+  50%{ transform:translate(-50%, -50%) translateY(-18px); }
+  100%{ transform:translate(-50%, -50%) translateY(0px); }
+}
+
+/* POKEMON */
+#pokemon{
+  background:black;
+  color:white;
+  min-height:100vh;
+  padding-top:50px;
+  position:relative;
+}
+
+.pokemon-container{
+  display:flex;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.pokemon-container img{
+  width:350px;
+  border-radius:15px;
+}
+
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:blink 2s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+
+/* MUSICA */
+#music{
+  background:#f5e6d3;
+  color:black;
+  height:100vh;
+  padding-top:120px;
+}
+
+/* FINAL */
+#final{
+  background:#ff69b4;
+  color:white;
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  padding-top:150px;
+}
+
+.heart{
+  position:absolute;
+  color:white;
+  animation:floatHeart 6s linear infinite;
+}
+
+@keyframes floatHeart{
+  0%{ transform:translateY(100vh);}
+  100%{ transform:translateY(-10vh);}
+}
+
+.hidden{ display:none; }
+
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="correctSound" src="correct.mp3"></audio>
+<audio id="wrongSound" src="wrong.mp3"></audio>
+<audio id="bonfireSound" src="bonfire.mp3"></audio>
+<audio id="transitionSound" src="transition.mp3"></audio>
+<audio id="lightsaberSound" src="lightsaber.mp3"></audio>
+
+<!-- TERMINAL -->
+<div id="terminal">
+<h2>Launching SanValentín.exe...</h2>
+<p>User detected: David</p>
+<p>Alias: Blanquito</p>
+<p>Enter password:</p>
+<input type="password" id="password">
+<br>
+<button onclick="checkPassword()">Acceder</button>
+<p id="error"></p>
+</div>
+
+<!-- DARK SOULS -->
+<div id="adventure" class="hidden">
+<h1>Una hoguera ha sido encontrada</h1>
+<p>Salomé & David</p>
+<p>Dificultad: desconocida</p>
+<p>Paz cuando estamos juntos: +100</p>
+<button onclick="goStarWars()">Continuar</button>
+</div>
+
+<!-- STAR WARS -->
+<div id="starwars" class="hidden">
+<div class="crawl">
+<h2>Episodio I: una bella coincidencia</h2>
+<p><p>
+En una galaxia bastante cercana,<br><br>
+una chica colombiana y un chico español<br>
+se encontraron sin saber<br>
+que estaban empezando una gran aventura.<br><br> 
+Él: calmado, friki y sorprendentemente mono.<br><br>
+Ella: intensa, cariñosa y única.<br><br>
+Resultado: equilibrio perfecto.
+</p>
+</p>
+</div>
+
+<div class="starwars-container hidden" id="battle">
+<img src="cabeza_salo.png" class="head" id="head2">
+<img src="cabeza_david.png" class="head" id="head1">
+</div>
+
+<button onclick="showBattle()">Activar sables</button>
+<br>
+<button onclick="goPokemon()">Seguir</button>
+</div>
+
+<!-- POKEMON -->
+<div id="pokemon" class="hidden">
+<h1>POKEMON TIME</h1>
+<div class="pokemon-container">
+<img src="foto_pokemon.jpg">
+</div>
+<button onclick="goMusic()">Continuar</button>
+</div>
+
+<!-- MUSICA -->
+<div id="music" class="hidden">
+<h2>Y ahí estabas tú</h2>
+<p>Escuché esta canción y no pude evitar pensar en ti.</p>
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/track/3hwtMoZGYylPlecZGAdW6y"
+width="300" height="80"
+frameBorder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+<br>
+<button onclick="goFinal()">Ver mensaje final</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="hidden">
+<h1>TE QUIERO UN MUNDO 💖</h1>
+<p>HOY Y TODOS LOS DÍAS DE MI VIDA.</p>
+</div>
+
+<script>
+
+function playSound(id){
+  document.getElementById(id).currentTime=0;
+  document.getElementById(id).play();
+}
+
+function checkPassword(){
+  if(password.value==="hormiga"){
+    playSound("correctSound");
+    terminal.classList.add("hidden");
+    adventure.classList.remove("hidden");
+  }else{
+    playSound("wrongSound");
+    error.innerText="Contraseña incorrecta";
+  }
+}
+
+function goStarWars(){
+  playSound("bonfireSound");
+  adventure.classList.add("hidden");
+  starwars.classList.remove("hidden");
+}
+
+function showBattle(){
+  playSound("lightsaberSound");
+  battle.classList.remove("hidden");
+}
+
+function goPokemon(){
+  playSound("transitionSound");
+  starwars.classList.add("hidden");
+  pokemon.classList.remove("hidden");
+  createSparkles();
+}
+
+function goMusic(){
+  playSound("transitionSound");
+  pokemon.classList.add("hidden");
+  music.classList.remove("hidden");
+}
+
+function goFinal(){
+  playSound("transitionSound");
+  music.classList.add("hidden");
+  final.classList.remove("hidden");
+  generateHearts();
+}
+
+function generateHearts(){
+  for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+    final.appendChild(heart);
+  }
+}
+
+function createSparkles(){
+  for(let i=0;i<40;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    pokemon.appendChild(s);
+  }
+}
+
+</script>
+
+</body>
+</html>
